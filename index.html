@@ -184,7 +184,6 @@ p{margin:0}
 <section class="band recetas" id="viandas">
   <p class="kick">Viandas saludables</p>
   <h2>Comida casera, <em>lista para disfrutar</em></h2>
-  <p class="intro">Pedilas por WhatsApp al 387 257-2426.</p>
   <div class="carril" id="carril" tabindex="0" aria-label="Fotos de viandas"></div>
   <div class="ctrl"><button id="prev" aria-label="Foto anterior">‹</button><span id="cuenta">1 de 6</span><button id="next" aria-label="Foto siguiente">›</button></div>
   <a class="btn" id="btnViandas" href="#" style="margin-top:22px;width:100%;background:#F6C7DF;color:#2A2A28">Pedir viandas por WhatsApp</a>
@@ -243,8 +242,8 @@ p{margin:0}
   <p class="kick">Cómo reservar</p>
   <h2>Tu turno en <em>tres pasos</em></h2>
   <ol class="pasos">
-    <li><div><b>Escribime por WhatsApp</b><span>Turnos al 387 469-4234.</span></div></li>
-    <li><div><b>Elegí presencial o virtual</b><span>Presencial en Pueyrredón 870, solo con turno. Virtual por videollamada.</span></div></li>
+    <li><div><b>Escribime por WhatsApp</b></div></li>
+    <li><div><b>Elegí presencial o virtual</b><span>Presencial en Pueyrredón 870. Virtual por videollamada.</span></div></li>
     <li><div><b>Agendá tu turno</b><span>Guardalo en tu calendario y te avisa el día anterior.</span></div></li>
   </ol>
   <form class="agenda" id="agenda" novalidate>
@@ -347,10 +346,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---- datos ---- */
 const servicios=[
- {n:'Primera consulta presencial',d:'Presencial',m:'Plan alimentario + mediciones + bioimpedancia',c:'#B8457F',t:'Conocemos tu rutina y tu objetivo, hacemos las mediciones y el estudio de bioimpedancia, y te llevás tu plan alimentario.',p:'$55.000'},
- {n:'Seguimiento presencial',d:'Presencial',m:'Mediciones + bioimpedancia',c:'#2F6420',t:'Controlamos tu evolución con mediciones y bioimpedancia, y ajustamos el plan.',p:'$45.000'},
- {n:'Primera consulta virtual',d:'Virtual',m:'Incluye plan alimentario',c:'#E89AC2',t:'Por videollamada, desde donde estés. Te llevás tu plan alimentario.',p:'$45.000'},
- {n:'Seguimiento virtual',d:'Virtual',m:'Por videollamada',c:'#6E9A4F',t:'Revisamos cómo te fue y ajustamos el plan, sin moverte de tu casa.',p:'$40.000'},
+ {n:'Primera consulta presencial',d:'',m:'Plan alimentario + mediciones + bioimpedancia',c:'#B8457F',t:'Conocemos tu rutina y tu objetivo, hacemos las mediciones y el estudio de bioimpedancia, y te llevás tu plan alimentario.',p:'$55.000'},
+ {n:'Seguimiento presencial',d:'',m:'Mediciones + bioimpedancia',c:'#2F6420',t:'Controlamos tu evolución con mediciones y bioimpedancia, y ajustamos el plan.',p:'$45.000'},
+ {n:'Primera consulta virtual',d:'',m:'Incluye plan alimentario',c:'#E89AC2',t:'Por videollamada, desde donde estés. Te llevás tu plan alimentario.',p:'$45.000'},
+ {n:'Seguimiento virtual',d:'',m:'Por videollamada',c:'#6E9A4F',t:'Revisamos cómo te fue y ajustamos el plan, sin moverte de tu casa.',p:'$40.000'},
  {n:'Solo bioimpedancia',d:'Presencial',m:'Estudio de composición corporal',c:'#B8457F',t:'Conocé tu masa grasa, masa muscular, grado de hidratación, edad metabólica e IMC. Con balanza importada.',p:'$40.000'}
 ];
 const recetas=[
@@ -375,7 +374,7 @@ const textoDia={1:'Presencial · 15 a 18 h',2:'Presencial · 15 y 19:30 h',3:'Vi
 const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 
 /* ---- render ---- */
-$('#listaServ').innerHTML=servicios.map(s=>`<article class="s" style="--c:${s.c}"><h3>${esc(s.n)}</h3><div class="meta"><span>${esc(s.d)}</span><span>${esc(s.m)}</span></div><p>${esc(s.t)}</p><div class="pie"><span class="precio">${esc(s.p)}</span><a class="btn" href="#" data-wa="${esc('Hola Josefina, quiero pedir turno para: '+s.n+'. ¿Qué días tenés?')}">Pedir turno</a></div></article>`).join('');
+$('#listaServ').innerHTML=servicios.map(s=>`<article class="s" style="--c:${s.c}"><h3>${esc(s.n)}</h3><div class="meta">${s.d?`<span>${esc(s.d)}</span>`:''}<span>${esc(s.m)}</span></div><p>${esc(s.t)}</p><div class="pie"><span class="precio">${esc(s.p)}</span><a class="btn" href="#" data-wa="${esc('Hola Josefina, quiero pedir turno para: '+s.n+'. ¿Qué días tenés?')}">Pedir turno</a></div></article>`).join('');
 $('#carril').innerHTML=recetas.map(r=>`<div class="rc"><img src="${r.f}" alt="${esc(r.n)}" loading="lazy"><h3>${esc(r.n)}</h3><p>${esc(r.t)}</p></div>`).join('');
 $('#btnViandas').href=waV('Hola Josefina, vi tu tarjeta y quiero pedir viandas.');$('#btnViandas').target='_blank';$('#btnViandas').rel='noopener';
 $('#faqLista').innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
